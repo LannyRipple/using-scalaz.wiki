@@ -19,7 +19,9 @@ Unless you want to write an implicit wrapper class to add a `.fixGMT` method on 
 ```scala
 td(
   if (!lastAttempt.completed) ""
-  else dtFmt.print(new DateTime(fixGMT(lastAttempt.endTime)).withZone(DateTimeZone.UTC))
+  else
+    dtFmt.print(new DateTime(fixGMT(lastAttempt.endTime))
+      .withZone(DateTimeZone.UTC) )
 )
 ```
 
@@ -30,7 +32,9 @@ import scalaz.syntax.id._
 
 td(
   if (!lastAttempt.completed) ""
-  else dtFmt.print(new DateTime(lastAttempt.endTime |> fixGMT).withZone(DateTimeZone.UTC))
+  else
+    dtFmt.print(new DateTime(lastAttempt.endTime |> fixGMT)
+      .withZone(DateTimeZone.UTC) )
 )
 ```
 
