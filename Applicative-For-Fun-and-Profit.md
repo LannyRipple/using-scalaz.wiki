@@ -22,4 +22,4 @@ import scalaz.syntax.std.option._
 Apply[Option].apply2(none[Int], 4.some)(addem)  // Option[Int] = None
 ```
 
-Scalaz has an Applicative builder syntax but once you know about `apply2`, ..., `apply6` there really isn't much need for it.
+Scalaz has an Applicative builder syntax but once you know about `apply2`, ..., `apply12` there really isn't much need for it.
