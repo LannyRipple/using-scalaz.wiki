@@ -1,0 +1,1 @@
+So I said I wasn't going to get into the math of all this and I'm not really but there is an interesting distinction between Applicative and Monad.  That distinction is that Applicative can't make choices.  If we 
