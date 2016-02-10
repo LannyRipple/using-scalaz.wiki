@@ -53,4 +53,6 @@ object AppPredef {
 }
 ```
 
+##Yet Another Monad Transformer
+
 While using the code above in a Play app I came across an endpoint that needed to fetch up to four values from different webservices.  Let's call them wsA, wsB, wsC, wsD. Each webservice provided a, possibly empty, list of records. I needed information from each successive call to determine the correct record to pick out of the next call's records.  Finally if I got partial results, say I found records from wsA and wsB, that was still useful information and I wanted to record at least that much.  (I couldn't continue on since wsC returned no matching records and without wsC I couldn't call into wsD.)
