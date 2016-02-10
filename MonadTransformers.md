@@ -1,3 +1,54 @@
 So let me say up front if you haven't seen it you should go watch [Erik Bakker's: Options in Futures, how to unsuck them](https://www.youtube.com/watch?v=hGMndafDcc8).  He also has a [github repo](https://github.com/eamelink/flatten) on the same topic.  I'm going to assume you've watched the video and show another monad transformer I recently used.  With two examples you should be able to pick up the idea.
 
 Quick refresher.  The type `GT[F, A]` where `GT` is the monad transformer for monad `G`, `F` is a monad, and `A` is a parameterized type represents values of `F(G(a))` and provides you a `map` that "feels" like it's ignoring the `F`.  It isn't of course but only doing what `map` is supposed to -- namely giving you `f: (A => B) => (GT[F, A] => GT[F, B])`.  (Its `flatMap` is still `A => GT[F, B]` and not quite as easy to work with.)  Thus `OptionT[Future, A]` provides a `map` on values of `Future{ Option(a) }` which acts like it's working on a plain `Option`.  When you are done with your processing on the transformer you can get the transformed value by calling the transformer's `run` method.
+
+To make things simple you'll usually provide a type alias and object for your transformer that helps put values of various shapes into the transformer.  He's a slightly modified example of Erik's `HttpResult`.  It's basically a combination of what he has in the video and in the github repo.
+
+```scala
+import scalaz.{\/, EitherT}
+import scalaz.std.scalaFuture._
+import scalaz.syntax.id._
+import scalaz.syntax.std.option._
+
+object AppPredef {
+
+  type HttpResult[A] = EitherT[Future, Result, A]
+
+  object HttpResult {
+
+    def apply[A](v: Future[Result \/ A]): HttpResult[A] = EitherT(v)
+
+    def apply[A](v: Result \/ A): HttpResult[A] = EitherT(Future.successful(v))
+
+    def point[A](v: A): HttpResult[A] = EitherT(Future.successful(\/.right(v)))
+
+    def fromFuture[A](v: Future[A]): HttpResult[A] = EitherT(v.map(\/.right))
+
+    def fail(err: Result): HttpResult[Unit] =
+      EitherT(Future.successful(\/.left(err)))
+
+    def require(p: Boolean)(err: => Result): HttpResult[Unit] = if (p) point(()) else fail(err)
+
+    def fromEither[A, B](v: B \/ A)(failure: B => Result): HttpResult[A] =
+      EitherT(Future.successful(v leftMap failure))
+
+    def fromEither[A, B](failure: B => Result)(va: B \/ A): HttpResult[A] =
+      EitherT(Future.successful(va.leftMap(failure)))
+
+    def fromOption[A](v: Option[A])(failure: => Result): HttpResult[A] =
+      EitherT(Future.successful(v \/> failure))
+
+    def fromOption[A](failure: Result)(oa: Option[A]): HttpResult[A] =
+      EitherT(Future.successful(oa \/> failure))
+
+    def fromFEither[A, B](failure: B => Result)(fva: Future[B \/ A]): HttpResult[A] =
+      EitherT(fva.map {_.leftMap(failure)})
+
+    def fromFOption[A](foa: Future[Option[A]])(failure: => Result): HttpResult[A] =
+      EitherT(foa.map {_ \/> failure})
+
+    def fromFOption[A](failure: Result)(foa: Future[Option[A]]): HttpResult[A] =
+      EitherT(foa.map {_ \/> failure})
+  }
+}
+```
