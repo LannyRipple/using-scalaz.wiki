@@ -92,7 +92,8 @@ def endpointStatus(mode: String) = Action.async {
   val chainResult = for {
     recA <- findA(fxArecs)            |> HttpResult.fromFOption(Ok(ChainResult.empty).toJson))
     recB <- findB(fxBrecs, recA.some) |> HttpResult.fromFOption(Ok(ChainResult.empty.copy(ma = recA.some).toJson))
-    ...
+    recC <- findC(fxCrecs, recB.some) |> HttpResult.fromFOption(Ok(ChainResult.empty.copy(ma = recA.some, mb = recB.some).toJson))
+    recD <- findD(fxDrecs, recC.some) |> HttpResult.fromFOption(Ok(ChainResult.empty.copy(ma = recA.some, mb = recB.some, mc = recC.some).toJson))
   } yield
     Ok(ChainResult.empty.copy(recA.some, recB.some, recC.some, recD.some).toJson)
 ```
@@ -115,8 +116,8 @@ object STFCS {
       s: Latch =>
         foa.map { oa =>
           if (oa.isEmpty)
-            // The Option.empty[A] will never get exposed because any further updates will be against -\/.
-            s.flatMap { rs => -\/(update(rs)) } -> Option.empty[A]
+            // `oa` will never get exposed because any further updates will be against -\/.
+            s.flatMap { rs => -\/(update(rs)) } -> oa
           else
             s.map(update) -> oa
         }
