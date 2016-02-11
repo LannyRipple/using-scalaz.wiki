@@ -101,6 +101,10 @@ def endpointStatus(mode: String) = Action.async {
 I wasn't happy with it at all and why would anyone be?  At each step you are redoing work that got done earlier so you can add just a bit of extra info to it.  I wanted something better.  The `ChainResult` should flow through the transforms and if I can't progress should stop updating.  So that sounds like `State` and Erik showed how to have good success with `Disjunction`.  I finally settled on this bit of loveliness.
 
 ```scala
+import scalaz.{StateT, \/, -\/, \/-}  // Disjunction, Failure, Success
+import scalaz.std.scalaFuture._
+import scalaz.syntax.id._
+
 object STFCS {
   type Latch = \/[ChainResult, ChainResult]
   type STFCS[A] = StateT[Future, Latch, A]
