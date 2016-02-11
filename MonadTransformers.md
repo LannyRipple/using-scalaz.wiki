@@ -60,6 +60,8 @@ While using the code above in a Play app I came across an endpoint that needed t
 My first approach was to use brute force with HttpRequest.  Something along the lines of
 
 ```scala
+import AppPredef._
+
 type FL[A] = Future[List[A]]
 type FO[A] = Future[Option[A]]
 
