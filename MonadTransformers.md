@@ -151,6 +151,8 @@ def endpointStatus(mode: String) = Action.async {
     } yield
       state.map {_.copy(md = mrecD)}
 
-    stfcs.exec(\/-(STFCS.empty)).map { latch => Ok(formatStatus(mode, latch.merge) /*Json*/) }
+    stfcs.exec(\/-(STFCS.empty)).map { latch =>
+      Ok(formatStatus(mode, latch.merge) /*Json*/ )
+    }
   }
 ```
