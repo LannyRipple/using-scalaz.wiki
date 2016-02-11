@@ -56,3 +56,100 @@ object AppPredef {
 ##Yet Another Monad Transformer
 
 While using the code above in a Play app I came across an endpoint that needed to fetch up to four values from different webservices.  Let's call them wsA, wsB, wsC, wsD. Each webservice provided a, possibly empty, list of records. I needed information from each successive call to determine the correct record to pick out of the next call's records.  Finally if I got partial results, say I found records from wsA and wsB, that was still useful information and I wanted to record at least that much.  (I couldn't continue on since wsC returned no matching records and without wsC I couldn't call into wsD.)
+
+My first approach was to use brute force with HttpRequest.  Something along the lines of
+
+```scala
+// Same imports as above
+
+type FL[A] = Future[List[A]]
+type FO[A] = Future[Option[A]]
+
+// `mode` is "stage" or "prod"
+def wsAs(mode: String): FL[RecA] = ???
+def wsBs(mode: String): FL[RecB] = ???
+def wsCs(mode: String): FL[RecC] = ???
+def wsDs(mode: String): FL[RecD] = ???
+
+def findA(as: FL[RecA]): FO[RecA] = ???
+def findB(bs: FL[RecB], ma: Option[RecA]) = ???
+def findC(cs: FL[RecC], mb: Option[RecB]) = ???
+def findD(ds: FL[RecD], mc: Option[RecC]) = ???
+
+case class ChainResult(ma: Option[RecA], mb: Option[RecB], mc: Option[RecC], md: Option[RecD])
+
+object ChainResult {
+  val empty: ChainResult = ChainResult(none[RecA], none[RecB], none[RecC], none[RecD])
+}
+
+def endpointStatus(mode: String) = Action.async {
+  // start futures so for/yield doesn't serialize them.
+  val fxArecs = wsAs(mode)
+  val fxBrecs = wsBs(mode)
+  val fxCrecs = wsCs(mode)
+  val fxDrecs = wsDs(mode)
+
+  val chainResult = for {
+    recA <- findA(fxArecs)            |> HttpResult.fromFOption(Ok(ChainResult.empty).toJson))
+    recB <- findB(fxBrecs, recA.some) |> HttpResult.fromFOption(Ok(ChainResult.empty.copy(ma = recA.some).toJson))
+    ...
+  } yield
+    Ok(ChainResult.empty.copy(recA.some, recB.some, recC.some, recD.some).toJson)
+```
+
+I wasn't happy with it at all and why would anyone be?  At each step you are redoing work that got done earlier so you can add just a bit of extra info to it.  I wanted something better.  The `ChainResult` should flow through the transforms and if I can't progress should stop updating.  So that sounds like `State` and Erik showed how to have good success with `Disjunction`.  I finally settled on this bit of loveliness.
+
+```scala
+object STFCS {
+  type Latch = \/[ChainResult, ChainResult]
+  type STFCS[A] = StateT[Future, Latch, A]
+
+  def get: STFCS[Latch] = StateT { s: Latch => Future.successful((s, s)) }
+
+  /**
+    * If we get a None update the `Latch` and set it to -\/ so it will ignore further updates.
+    * If we get a Some update the `Latch` and carry the computation forward.
+    */
+  def fromFOption[A](update: ChainResult => ChainResult)(foa: Future[Option[A]]): STFCS[Option[A]] =
+    StateT {
+      s: Latch =>
+        foa.map { oa =>
+          if (oa.isEmpty)
+            // The Option.empty[A] will never get exposed because any further updates will be against -\/.
+            s.flatMap { rs => -\/(update(rs)) } -> Option.empty[A]
+          else
+            s.map(update) -> oa
+        }
+    }
+}
+```
+
+Sadly `StateT` doesn't provide a `get` that I could figure out how to access but it was easy enough to just copy the definition from `State`.  That leads to this bit of code which does exactly what I was hoping.
+
+```scala
+/**
+  * Gather data and update the state along the way.  If we can't find some data along the chain
+  * (which breaks the chian) the state will get a final update and latch into place.
+  *
+  * @return
+  */
+def endpointStatus(mode: String) = Action.async {
+  // start futures so for/yield doesn't serialize them.
+  val fxArecs = wsAs(mode)
+  val fxBrecs = wsBs(mode)
+  val fxCrecs = wsCs(mode)
+  val fxDrecs = wsDs(mode)
+
+  val stfcs: STFCS[STFCS.Latch] =
+    for {
+      mrecA <- findA(fxArecs)        |> STFCS.fromFOption(identity)
+      mrecB <- findB(fxBrecs, mrecA) |> STFCS.fromFOption {_.copy(ma = mrecA)}
+      mrecC <- findC(fxCrecs, mrecB) |> STFCS.fromFOption {_.copy(mb = mrecB)}
+      mrecD <- findD(fxDrecs, mrecC) |> STFCS.fromFOption {_.copy(mc = mrecC)}
+      state <- STFCS.get
+    } yield
+      state.map {_.copy(md = mrecD)}
+
+    stfcs.exec(\/-(STFCS.empty)).map { latch => Ok(formatStatus(mode, latch.merge) /*Json*/) }
+  }
+```
