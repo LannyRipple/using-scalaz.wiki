@@ -8,3 +8,18 @@ Some notes I've made on using Scalaz.  Looks elsewhere for a deep discussion on 
 * [Lifting functions](Applicative For Fun and Profit)
 * [All errors vs first error](ValidationNel vs Disjunction)
 * [Unsucking your Options](MonadTransformers)
+
+# Elsewhere
+
+Ok.  I might as well throw my, "What is a monad?", talk here.
+
+* [Typeclasses](Typeclasses)
+* [Composition](Composition)
+* [Monoid](Monoid)
+* [Functor](Functor)
+* [Applicative](Applicative)
+* [Monad](Monad)
+** [Id](Monad Id)
+** [Reader](Monad Reader)
+** [Writer](Monad Writer)
+** [State](Monad State)
