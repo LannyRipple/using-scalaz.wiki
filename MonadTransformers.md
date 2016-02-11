@@ -5,7 +5,7 @@ Quick refresher.  The type `GT[F, A]` where `GT` is the monad transformer for mo
 To make things simple you'll usually provide a type alias and object for your transformer that helps put values of various shapes into the transformer.  He's a slightly modified example of Erik's `HttpResult`.  It's basically a combination of what he has in the video and in the github repo.
 
 ```scala
-import scalaz.{\/, EitherT}
+import scalaz.{EitherT, \/}
 import scalaz.std.scalaFuture._
 import scalaz.syntax.id._
 import scalaz.syntax.std.option._
