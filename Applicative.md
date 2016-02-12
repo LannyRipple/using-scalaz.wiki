@@ -42,7 +42,7 @@ val mpad =
 
 Ok.  That works.  If we just had a single place in the code this happened that wouldn't be troublesome.  But if we were working with a bunch of `Functor`s (and for for/yield you actually need `Monad`s) it would all get rather boiler-plate-y (new word!).
 
-An idea solution might be if we could lift `doublePad` to work on `Option` values.  And that's exactly what `Applicative` does.  Recall back to `Functor`.  At this point we know how to change the type of a collection but we haven't seen a generic way to create a collection.  `Applicative` introduces a method named `point` which can move a value into the `Applicative`.  That's a fancy way of saying it's a constructor.
+An ideal solution might be if we could lift `doublePad` to work on `Option` values.  And that's exactly what `Applicative` does.  Recall back to `Functor`.  At this point we know how to change the type of a collection's values but we haven't seen a generic way to create a collection.  `Applicative` introduces a method named `point` which can move a value into the `Applicative`.  That's a fancy way of saying it's a constructor.
 
 ```scala
 trait Applicative[F[_]] extends Functor[A] {
@@ -52,13 +52,13 @@ trait Applicative[F[_]] extends Functor[A] {
 }
 ```
 
-Note that like `map` Scala makes it harder to see what's going on
+It also introduces `ap` which can apply a function in a collection to values in the collection.  Note that like `map` Scala makes it harder to see what's going on
 
 ```scala
 ap: F[A => B] => (F[A] => F[B])
 ```
 
-Ok.  A little sidebar.  In Haskell, where this pattern was discovered, you apply functions to values in lambda style order.  Thus
+Ok.  A little sidebar.  In Haskell, where this pattern was discovered, you apply functions to values in lambda order.  Thus
 
 ```haskell
 padem s e = (length s) + e
@@ -66,7 +66,7 @@ padem s e = (length s) + e
 -- normal application
 pad = padem text extra
 
--- applicative appilcation
+-- applicative application
 mpad = padem <$> mtext <*> mextra
 ```
 
