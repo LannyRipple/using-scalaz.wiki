@@ -8,4 +8,13 @@ And that's both the little reason (Who cares?) and the big reason (OMG! Life cha
 
 Wait, what!?  Ok.  Yes, `Monad`s don't compose.  _Luckily_ we can cheat a little and there are things called Monad Transformers that given a couple of `Monad`s we can do things as if they compose.  It's not a perfect world but it's not bad.
 
-And now recall how I told you to forget about `Monoid`?
+And now recall how I told you to forget about `Monoid`?  A `Monoid` describes how to take two values of a type and append them together to get a single value of the type.  If that sounds like `compose` that's because it is.
+
+# Composition Laws
+
+The compiler can't easily check that composition will work cleanly for any given type.  Thus the programmer should be conversant with the laws that have to hold.  They are, basically
+
+1. Composition must be associative (i.e., Have a SemiGroup)
+2. Compositions zero can be composed either first, or last.  (Or both but that's just the zero again.)
+
+Again if these sound a lot like what you have to show for `Monoid` you are probably starting to see what ties all this stuff together.
