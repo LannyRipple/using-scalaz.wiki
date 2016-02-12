@@ -13,8 +13,8 @@ Some notes I've made on using Scalaz.  Looks elsewhere for a deep discussion on 
 
 Ok.  I might as well throw my, "What is a monad?", talk here.
 
-* [Typeclasses](Typeclasses)
 * [Composition](Composition)
+* [Typeclasses](Typeclasses)
 * [Monoid](Monoid)
 * [Functor](Functor)
 * [Applicative](Applicative)
