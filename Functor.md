@@ -6,7 +6,7 @@ trait Functor[F[_]] {
 }
 ```
 
-Scala's syntax makes it more difficult to see here but what `map` is doing is lifting a function over values into a function over `Functor` values.
+Scala's syntax makes it more difficult to see here but what `map` is doing is transforming a function over values into a function over `Functor` values.
 
 ```
 map: (A => B) => (F[A] => F[B])
