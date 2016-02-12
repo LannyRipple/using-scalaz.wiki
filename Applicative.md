@@ -47,4 +47,28 @@ An idea solution might be if we could lift `doublePad` to work on `Option` value
 ```scala
 trait Applicative[F[_]] extends Functor[A] {
   def point(a: A): F[A]
+
+  def ap(fa: F[A])(f: F[A => B]): F[B]
 }
+```
+
+Note that like `map` Scala makes it harder to see what's going on
+
+```scala
+ap: F[A => B] => (F[A] => F[B])
+```
+
+Ok.  A little sidebar.  In Haskell, where this pattern was discovered, you apply functions to values in lambda style order.  Thus
+
+```haskell
+padem s e = (length s) + e
+
+-- normal application
+pad = padem text extra
+
+-- applicative appilcation
+mpad = padem <$> mtext <*> mextra
+```
+
+In Haskell other than the extra operators `<$>` and `<*>` which are needed to make `Applicative` work the function call order looks almost exactly like normal function application.  Things aren't as nice in Scala but Scalaz's [use of `Apply`](Applicative For Fun and Profit) helps a lot.
+
