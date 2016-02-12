@@ -18,4 +18,4 @@ trait Monoid[A] extends Semigroup[A] {
 }
 ```
 
-If you are pulling Scalaz into your project it's often a good idea to add `Monoid`s for any data structures you have where they make sense.  That will open up the `|+|` syntax for you.
+If you are pulling Scalaz into your project it's often a good idea to add `Monoid`s for any data structures you have where they make sense.  That will [open up](scalaz.syntax.semigroup) the `|+|` syntax for you.
