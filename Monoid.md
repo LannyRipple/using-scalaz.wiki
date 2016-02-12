@@ -9,3 +9,13 @@ trait Semigroup[A] {
 ```
 
 Sometimes you don't need a full `Monoid` so just working with `append` is enough.
+
+Now `Monoid` is a pretty trivial addition on top of `Semigroup`.
+
+```scala
+trait Monoid[A] extends Semigroup[A] {
+  def zero: A
+}
+```
+
+If you are pulling Scalaz into your project it's often a good idea to add `Monoid`s for any data structures you have where they make sense.  That will open up the `|+|` syntax for you.
