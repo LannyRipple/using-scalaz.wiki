@@ -26,7 +26,7 @@ import scalaz.std.list._
 Apply[List].apply2(nearSix, nearThree){_ * _}
 ```
 
-List is a `Monad` that it's actually simpler to think about the data structure and just think to yourself, "I'm going to iterate over the List's values and for each create another List.  Then I just want to `join` them all together."
+List is a `Monad` that it's actually simpler to think about the data structure.  Your usecase and way of reasoning should be, "I'm going to iterate over the List's values and for each create another List.  Then I just want to `join` them all together."
 
 Here's bind for `List`.
 
