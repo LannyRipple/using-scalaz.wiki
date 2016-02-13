@@ -6,14 +6,29 @@ And so it goes with `Monad`.
 
 ```scala
 trait Monad[M[_]] extends Applicative[M] {
-  def flatMap(ma: M[A])(f: A => M[B]): M[B]
+  def bind(ma: M[A])(f: A => M[B]): M[B]  // aka Scala's flatMap
+
+  // Being Monad we can deal for Applicative
+  override def ap[A, B](ma: M[A])(f: M[A => B]): M[B] =
+    bind(f)(map(ma))
+
+  /*
+     Here's what's going on with `ap`
+
+     ap(ma)(f)
+     bind(f)(map(ma))
+     bind(f)(g: (A => B) => M[B])
+     // Now in some way unpack f and apply g
+     g(f.run: A => B)
+     M[B]
+  */
 }
 ```
 
 And again with how Scala hides what's going on.
 
 ```
-flatMap: (A => M[B]) => (M[A] => M[B])
+bind: (A => M[B]) => (M[A] => M[B])
 ```
 
 In an effort to help you, "get used to monads", I'm just going to tell you what they do and a few other aspects about them.  First, you should know that an alternate construction for `Monad` involves this method
