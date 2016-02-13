@@ -47,7 +47,7 @@ And again with how Scala hides what's going on.
 bind: (A => M[B]) => (M[A] => M[B])
 ```
 
-In an effort to help you, "get used to monads", I'm just going to tell you what they do and a few other aspects about them.  First, you should know that an alternate construction for `Monad` involves this method
+In an effort to help you, "get used to monads", I'm just going to tell you what they do and a few other aspects about them.  First, you should know that an alternate construction for `Monad` involves this function
 
 ```scala
 def join(mma: M[M[A]]): M[A]
