@@ -95,7 +95,7 @@ def AddFourM(ma: Option[Int], mb: Option[Int], mc: Option[Int], md: Option[Int])
     a <- ma |> hateTwos
     b <- mb |> hateTwos
     c <- mc |> hateTwos
-    d <- mc |> hateTwos
+    d <- md |> hateTwos
   } yield
     addFour(a, b, c, d)
 }
