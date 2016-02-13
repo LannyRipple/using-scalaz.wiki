@@ -25,14 +25,14 @@ trait Monad[M[_]] extends Applicative[M] {
      ap(ma)(f)
      bind(f)(map(ma))
      let h = map(ma)
-         h = {(g: A => B) => bind(ma){a: A => point(g(a))}}
+         h = {(g: A => B) => bind(ma){a => point(g(a))}}
      bind(f)(h)
      // Unpack f and apply h.
      // Let `run` be however you unpack the Monad
      // This overlooks effects but simplifies for demonstration
      h(f.run: A => B)
-     bind(ma){a: A => point(f.run(a))
-     let e = {a: A => point(f.run(a)}
+     bind(ma){a => point(f.run(a))
+     let e = {(a: A) => point(f.run(a)}
      bind(ma)(e)
      // Unpack ma and apply e
      e(ma.run: A)
