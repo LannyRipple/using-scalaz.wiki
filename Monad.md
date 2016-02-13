@@ -10,7 +10,7 @@ trait Monad[M[_]] extends Applicative[M] {
 
   // Being Monad we can deal for Functor
   override def map[A, B](ma: M[A])(f: A => B): M[B] =
-    bind(ma)(a => point(f(a))
+    bind(ma){a => point(f(a)}
 
   // Being Monad we can deal for Applicative
   // Use by-name to avoid calculation where possible
