@@ -67,6 +67,7 @@ val mmname = mid.map(id2name)  // Option[Option[String]]
 and that's where using `Option` as a `Monad` would be helpful.
 
 ```scala
+// Scalaz uses `bind` but just using Scala's `flatMap`
 val mname = mid.flatMap(id2name)  // Option[String]
 ```
 
