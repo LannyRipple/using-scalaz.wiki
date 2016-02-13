@@ -19,3 +19,13 @@ multM(nearSeven, nearThree)
 ```
 
 List is a `Monad` that it's actually simpler to think about the data structure and just think to yourself, "I'm going to iterate over the List's values and for each create another List.  Then I just want to `join` them all together."
+
+Here's bind for `List`.
+
+```scala
+def bind[A,B](ma: List[A])(f: A => List[B]): List[B] =
+  ma.foldLeft(List.newBuilder[B]){
+    case (zs, a) =>
+      zs ++= f(a)
+  }.result()
+```
