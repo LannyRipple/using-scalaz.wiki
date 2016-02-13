@@ -6,15 +6,15 @@ And so it goes with `Monad`.
 
 ```scala
 trait Monad[M[_]] extends Applicative[M] {
-  def bind(ma: M[A])(f: (A => M[B])): M[B]  // aka Scala's flatMap
+  def bind[A,B](ma: M[A])(f: (A => M[B])): M[B]  // aka Scala's flatMap
 
   // Being Monad we can deal for Functor
-  override def map[A, B](ma: M[A])(f: A => B): M[B] =
+  override def map[A,B](ma: M[A])(f: A => B): M[B] =
     bind(ma){a => point(f(a)}
 
   // Being Monad we can deal for Applicative
   // Use by-name to avoid calculation where possible
-  override def ap[A, B](ma: => M[A])(f: => M[A => B]): M[B] = {
+  override def ap[A,B](ma: => M[A])(f: => M[A => B]): M[B] = {
     lazy val ma0 = ma
     bind(f)(map(ma0))
   }
