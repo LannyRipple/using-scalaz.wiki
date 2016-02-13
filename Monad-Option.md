@@ -12,6 +12,7 @@ As soon as you hit `None` any future `flatMap` calls will just keep giving you `
 
 ```scala
 type Thing = ???
+
 def reallyExpensiveCalcuation[A,B](p1: A, p2: B): Thing = ???
 
 val mThing =
