@@ -49,6 +49,10 @@ trait Applicative[F[_]] extends Functor[A] {
   def point(a: A): F[A]
 
   def ap(fa: F[A])(f: F[A => B]): F[B]
+
+  // Being Applicative we can deal for Functor
+  def map(ma: F[A])(f: A => B): F[B] =
+    ap(ma)(point(f)) 
 }
 ```
 
