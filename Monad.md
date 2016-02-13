@@ -72,7 +72,7 @@ val mname = mid.flatMap(id2name)  // Option[String]
 
 The second thing about "getting used" to `Monad` is to just think of `flatMap` as replacing the `M[A]` you are working on with a new `M[B]`.  Each `Monad` has a different implementation (which is why they don't compose and you need to use [MonadTransformers](MonadTransformers) for such things.) and you can get bogged down thinking about how they all work under the covers.  Just remember the usecase that you have a `Monadic` value and you want to calculate a new one to use based on the contents of the current one.
 
-A little sidebar about that last thought.  With `Applicative` you can apply a function in a monadic context but you can't branch your logic.  All the `Applicative` values get unpacked and the values fed to the lifted function being called.  With `Monad` though you can make decisions in your logic which means you won't necessarily have to evaluate all the monadic values.  Each has it's place at different times.  A nice rule of thumb I heard was that if you can make your processing work with `Applicative` do that because all `Monad`s are `Applicative` but not vice versa.
+A little sidebar about that last thought.  With `Applicative` you can apply a function in a monadic context but you can't branch your logic.  All the `Applicative` values get unpacked and the values fed to the lifted function being called.  With `Monad` though you can make decisions in your logic which means you won't necessarily have to evaluate all the monadic values.  Each has it's place at different times.  A nice rule of thumb is that if you can make your processing work with `Applicative` do that because all `Monad`s are `Applicative` but not vice versa.
 
 ```scala
 import scalaz.Apply
