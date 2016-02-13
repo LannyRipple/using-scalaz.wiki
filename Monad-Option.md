@@ -1,7 +1,7 @@
 `Option` provides the context of a calculation that might fail.
 
 ```scala
-def bind[A](ma: Option[A])(f: A => Option[B]): Option[B] =
+def bind[A,B](ma: Option[A])(f: A => Option[B]): Option[B] =
   ma match {
     case Some(a) => f(a)
     case None => None
