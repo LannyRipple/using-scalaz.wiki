@@ -70,5 +70,5 @@ pad = padem text extra
 mpad = padem <$> mtext <*> mextra
 ```
 
-In Haskell other than the extra operators `<$>` and `<*>` which are needed to make `Applicative` work the function call order looks almost exactly like normal function application.  Things aren't as nice in Scala but Scalaz's [use of `Apply`](Applicative For Fun and Profit) helps a lot.
+In Haskell other than the extra operators `<$>` and `<*>` which are needed to make `Applicative` work, the function call order looks almost exactly like normal function application.  Things aren't as nice in Scala but Scalaz's [use of `Apply`](Applicative For Fun and Profit) helps a lot.
 
