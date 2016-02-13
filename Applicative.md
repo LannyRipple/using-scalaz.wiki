@@ -51,7 +51,7 @@ trait Applicative[F[_]] extends Functor[A] {
   def ap(fa: F[A])(f: F[A => B]): F[B]
 
   // Being Applicative we can deal for Functor
-  def map(fa: F[A])(f: A => B): F[B] =
+  override def map(fa: F[A])(f: A => B): F[B] =
     ap(fa)(point(f)) 
 }
 ```
