@@ -67,7 +67,7 @@ def addFour(a: Int, b: Int, c: Int, d: Int): Int = ???
 
 val appl = Apply[Option].apply4(1.some, 2.some, 3.some, 4.some)(addFour)
 
-def monAddFour(ma: Option[Int], mb: Option[Int], mc: Option[Int], md: Option[Int]): Option[Int] = {
+def AddFourM(ma: Option[Int], mb: Option[Int], mc: Option[Int], md: Option[Int]): Option[Int] = {
   def hateTwos(ma: Option[Int]): Option[Int] = ma.flatMap{a => if (a !=2) a.some else None}
 
   for {
