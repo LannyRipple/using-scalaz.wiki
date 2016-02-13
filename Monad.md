@@ -97,8 +97,7 @@ def AddFourM(ma: Option[Int], mb: Option[Int], mc: Option[Int], md: Option[Int])
 }
 
 // In the call below 3.some and 4.some will never be evaluated.
-val mon = monAddFour(1.some, 2.some, 3.some, 4.some)
-// Option[Int] = None
+monAddFour(1.some, 2.some, 3.some, 4.some)  // Option[Int] = None
 ```
 
 As you can see using `Apply` you can only apply the lifted function.  With `Monad` you can make decisions about your values while unpacking them.
