@@ -14,7 +14,7 @@ object Id extends Monad[Id] {
   // us `map` and `ap` "for free".
   def point[A](a: A): Id[A] = Id(a)
 
-  def bind[A](ma: Id[A])(f: A => M[B]): M[B] =
+  def bind[A,B](ma: Id[A])(f: A => M[B]): M[B] =
     f(ma.run)
 }
 ```
