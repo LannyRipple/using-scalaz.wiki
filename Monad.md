@@ -53,7 +53,7 @@ In an effort to help you, "get used to monads", I'm just going to tell you what 
 def join(mma: M[M[A]]): M[A]
 ```
 
-Which looks a bit odd but suppose we had a function that takes a `userid` and returns a `username` if one exists in the authentication data store you are using.  And earlier you had done some processing which gave you a `userid` but again the calculations could fail or not be able to calculate the needed userid(s).
+This looks a bit odd but suppose we had a function that takes a `userid` and returns a `username` if one exists in the authentication data store you are using.  And earlier you had done some processing which gave you a `userid` but again the calculations could fail or not be able to calculate the needed userid(s).
 
 ```scala
 def id2name(id: Int): Option[String] = ???
