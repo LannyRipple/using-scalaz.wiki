@@ -1,0 +1,21 @@
+`List` provides the context of a superimposed value.  Yeah, I know.  An example will help.
+
+```scala
+// A value that is "near" 7
+val nearSeven = List[5,6,7]
+
+// A value that is "near" 3
+val nearThree = List[2,3,4]
+
+val multM(as: List[Int], bs: List[Int]) =
+  for {
+    a <- as
+    b <- bs
+  } yield
+    a * b
+
+multM(nearSeven, nearThree)
+// List[Int] = List(10, 12, 14, 15, 18, 21, 20, 24, 28]
+```
+
+List is a `Monad` that it's actually simpler to think about the data structure and just think to yourself, "I'm going to iterate over the List's values and for each create another List.  Then I just want to `join` them all together."
