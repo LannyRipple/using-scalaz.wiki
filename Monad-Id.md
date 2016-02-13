@@ -38,5 +38,5 @@ def addFour[M[_]: Monad](ma: M[Int], mb: M[Int], mc: M[Int], md: M[Int]): M[Int]
   Apply[M].apply4(ma, mb, mc, md)(addFour)
 
 addFourM[Id](1, 2, 3, 4)  // Id[Int] = 10
-addFourM(1.some, 2.some, 3.some, 4.some)  // Option[Int] = Option[10]
+addFourM(1.some, 2.some, none[Int], 4.some)  // Option[Int] = None
 ```
