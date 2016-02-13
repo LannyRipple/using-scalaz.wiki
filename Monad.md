@@ -77,6 +77,7 @@ A little sidebar about that last thought.  With `Applicative` you can apply a fu
 ```scala
 import scalaz.Apply
 import scalaz.std.option._
+import scalaz.syntax.std.option._
 import scalaz.syntax.id._
 
 def addFour(a: Int, b: Int, c: Int, d: Int): Int = ???
