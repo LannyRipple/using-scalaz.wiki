@@ -1,8 +1,8 @@
 `List` provides the context of a superimposed value.  Yeah, I know.  An example will help.
 
 ```scala
-// A value that is "near" 7
-val nearSeven = List[5,6,7]
+// A value that is "near" 6
+val nearSix = List[5,6,7]
 
 // A value that is "near" 3
 val nearThree = List[2,3,4]
@@ -14,7 +14,7 @@ val multM(as: List[Int], bs: List[Int]) =
   } yield
     a * b
 
-multM(nearSeven, nearThree)
+multM(nearSix, nearThree)
 // List[Int] = List(10, 12, 14, 15, 18, 21, 20, 24, 28]
 ```
 
