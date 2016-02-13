@@ -16,6 +16,11 @@ val multM(as: List[Int], bs: List[Int]) =
 
 multM(nearSix, nearThree)
 // List[Int] = List(10, 12, 14, 15, 18, 21, 20, 24, 28]
+```
+
+```scala
+import scalaz.Apply
+import scalaz.std.list._
 
 // Same calculation using an Applicative List
 Apply[List].apply2(nearSix, nearThree){_ * _}
