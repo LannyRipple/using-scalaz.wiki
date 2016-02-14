@@ -1,0 +1,5 @@
+`State` provide the context of calculations with mutable state.  And yeah, Scala has that everywhere already.  What `State` brings to the table is manipulation of mutable state that doesn't allow action-at-a-distance bugs into your code when you accidentally update your mutable state somewhere far away from where the bug presents.
+
+Rather than duplicate the example I'll just point you at [the second MonadTransformer example](MonadTransformers#yet-another-monad-transformer).  It's using StateT instead of State but since the point of a `MonadTransformer` is to bypass the outer shell (in this case `Future`) this is still an excellent example.
+
+Another system to which I was able to use `State` to good advantage was to normalize URLs.  Things like lower-casing or URL rewrites would be easy enough to do over a custom class holding the URL parts but but using `State` I was able to be very explicit about the transformations and at the same time know that updates wouldn't occur out of order or in a way ("I'll just update this part here.  It shouldn't cause problems elsewhere") which ended up causing problems.
