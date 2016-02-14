@@ -6,7 +6,7 @@
 
 I've lumped these together for another reason.  They can't be `Monad`s.  There is an algebra that `Monad`s have to follow and these two violate one of the rules.  That said the violation is (usually) a corner-case and you can treat them enough like a `Monad` that you can get a lot of good work out of them.
 
-One thing I'll mention here is that `Future` has a gotcha.  If you have computations that depend on each other then a standard `flatMap` chain is what you should reach for.  Suppose we had a site that the user could select from action to perform.  One of them is to "Get the weather".  When requested we'd open a dialog to get the city of interest and then fetch the weather for that city.  Each step depends on information from the previous step.
+One thing I'll mention here is that `Future` has a gotcha.  If you have computations that depend on each other then a standard `flatMap` chain is what you should reach for.  Suppose we had a site that the user could select from actions to perform.  One of them is to "Get the weather".  When requested we'd open a dialog to get the city of interest and then fetch the weather for that city.  Each step depends on information from the previous step.
 
 ```scala
 def getWeather(): Future[WeatherReport] =
