@@ -11,6 +11,8 @@ Some notes I've made on using Scalaz.  Look elsewhere for a deep discussion on t
 
 There's lots of other goodies in Scalaz.  Hopefully getting your toes wet above will help you when diving in deeper.
 
+These notes grew out of a Slides presentation about using [Using Scalaz at SpotRight](http://slides.com/lannyripple/scalaz-in-spotright#/).
+
 # Somewhat Elsewhere
 
 Ok.  I might as well throw my, "What is a monad?", talk here.  Nothing deep since that is much better covered out there on the net.
