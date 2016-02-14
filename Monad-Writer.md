@@ -1,0 +1,1 @@
+`Writer` provides the context of calculations that include a logging facility.  I've never had a need for it.  In a system where you have already written everything monadically it could be useful and in Haskell where you can't dip into things like `logger.info()` it's a great variation on `State`.
