@@ -9,6 +9,8 @@ Some notes I've made on using Scalaz.  Look elsewhere for a deep discussion on t
 * [All errors vs first error](ValidationNel vs Disjunction)
 * [Unsucking your Options](MonadTransformers)
 
+There's lots of other goodies in Scalaz.  Hopefully getting your toes wet above will help you when diving in deeper.
+
 # Elsewhere
 
 Ok.  I might as well throw my, "What is a monad?", talk here.  Nothing deep since that is much better covered out there on the net.
@@ -27,3 +29,4 @@ Ok.  I might as well throw my, "What is a monad?", talk here.  Nothing deep sinc
   * [Reader](Monad Reader)
   * [Writer](Monad Writer)
   * [State](Monad State)
+* [MonadTransformers](MonadTransformers)
