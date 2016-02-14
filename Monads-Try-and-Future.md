@@ -19,7 +19,7 @@ def getWeather(): Future[WeatherReport] =
 
 Notable here is that the `Future` started with `getWeather()` cannot even begin until we know what city to check on.
 
-Now consider a slightly different use case.  We have stored many weather URLs in some external database with the idea that they occasionally change and that we want a local weather URL for any particular city.  We'll want to retrieve the right URL based on the city but we don't have to know the city in advance to fetch what will eventually be a `City => URL`.  (Perhaps embodied in a `Map` or as a `Function1`.)  If we start the URL fetch after we grab the city we won't actually be running the computations in parallel.  When calculations don't depend on each other start them outside of a `for/yield` or `flatMap` chain.
+Now consider a slightly different use case.  We have stored many weather URLs in some external database with the idea that they occasionally change and that we want a local weather URL for any particular city.  We'll want to retrieve the right URL based on the city but we don't have to know the city in advance to fetch what will eventually be a `City => URL`.  (Perhaps embodied in a `Map` or as a `Function1`.)  If we start the URL fetch after we grab the city we won't actually be running the computations in parallel.  When calculations don't depend on each other start them outside of the `flatMap` chain.
 
 ```scala
 def getWeather(): Future[WeatherReport] = {
