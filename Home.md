@@ -32,3 +32,9 @@ Ok.  I might as well throw my, "What is a monad?", talk here.  Nothing deep sinc
   * [Writer](Monad Writer)
   * [State](Monad State)
 * [MonadTransformers](MonadTransformers)
+
+# Other Things
+
+Pointers to things I might want to incorporate once I figure them out myself.
+
+* http://blog.higher-order.com/blog/2015/06/23/a-scala-comonad-tutorial/
