@@ -39,3 +39,4 @@ Pointers to things I might want to incorporate once I figure them out myself.
 
 * http://blog.higher-order.com/blog/2015/06/23/a-scala-comonad-tutorial/
 * http://www.haskellforall.com/2013/02/you-could-have-invented-comonads.html
+* https://www.cl.cam.ac.uk/~dao29/drafts/monad-or-comonad-orchard11-draft.pdf
