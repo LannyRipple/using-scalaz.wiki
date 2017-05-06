@@ -1,4 +1,4 @@
-So let's start why any of this advanced type stuff is of any use.  Folks are raving about it.  Folks maybe you think might have some clue.  And looking at it seems like a lot of work to just turn a `List[Option[A]]` into a `Option[List[A]]`.  (If you aren't programming the sorts of things where you need that then yes, it's of no use to you.)
+So let's start why any of this advanced type stuff is of any use.  Folks are raving about it.  Folks maybe you think might have some clue.  And looking at it seems like a lot of work to just turn a `List[Option[A]]` into an `Option[List[A]]`.  (If you aren't programming the sorts of things where you need that then yes, it's of no use to you.)
 
 The reason is composition.  Functions compose.  If I give you `f: A => B` and `g: B => C` then there is an operation called `compose` on those functions such that `compose(f, g): A => C`.  And since `compose` gives me back a function I can keep composing.  I can take a bunch of little functions that do little things and I can compose them so that at the end I have a little function that does lots of little things (hint: lots of little things are how you get big things).
 
