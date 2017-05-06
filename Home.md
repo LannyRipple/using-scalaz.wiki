@@ -2,11 +2,11 @@ Welcome to the using-scalaz wiki!
 
 Some notes I've made on using Scalaz.  Look elsewhere for a deep discussion on the math.  I'm going to assume you are already working with maps and flatMaps.
 
-* [Avoiding the kitchen sink](HowTo Import)
+* [Avoiding the kitchen sink](HowTo-Import)
 * [Flip and tap](scalaz.syntax.id)
 * [Aggregating Maps](scalaz.syntax.semigroup)
-* [Lifting functions](Applicative For Fun and Profit)
-* [All errors vs first error](ValidationNel vs Disjunction)
+* [Lifting functions](Applicative-For-Fun-and-Profit)
+* [All errors vs first error](ValidationNel-vs-Disjunction)
 * [Unsucking your Options](MonadTransformers)
 
 There's lots of other goodies in Scalaz.  Hopefully getting your toes wet above will help you when diving in deeper.
@@ -23,14 +23,14 @@ Ok.  I might as well throw my, "What is a monad?", talk here.  Nothing deep sinc
 * [Functor](Functor)
 * [Applicative](Applicative)
 * [Monad](Monad)
-  * [Id](Monad Id)
-  * [Option](Monad Option)
-  * [List](Monad List)
-  * [Disjunction](Monad Disjunction)
-  * [Try and Future](Monads Try and Future)
-  * [Reader](Monad Reader)
-  * [Writer](Monad Writer)
-  * [State](Monad State)
+  * [Id](Monad-Id)
+  * [Option](Monad-Option)
+  * [List](Monad-List)
+  * [Disjunction](Monad-Disjunction)
+  * [Try and Future](Monads-Try-and-Future)
+  * [Reader](Monad-Reader)
+  * [Writer](Monad-Writer)
+  * [State](Monad-State)
 * [MonadTransformers](MonadTransformers)
 
 # Other Things
