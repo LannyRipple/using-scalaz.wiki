@@ -14,7 +14,7 @@ And now recall how I told you to forget about `Monoid`?  A `Monoid` describes ho
 
 The compiler can't easily check that composition will work cleanly for any given type.  Thus the programmer should be conversant with the laws that have to hold.  They are, basically
 
-1. Composition must be associative (i.e., Have a SemiGroup)
-2. Compositions zero can be composed either first, or last.  (Or both but that's just the zero again.)
+1. Composition must be associative (i.e., Have a SemiGroup) `a . (b . c) === (a . b) . c`
+2. Composition's zero can be composed either first, or last.  (Or both but that's just the zero again.) `(0 . a) === (a . 0)`
 
 Again if these sound a lot like what you have to show for `Monoid` you are probably starting to see what ties all this stuff together.
