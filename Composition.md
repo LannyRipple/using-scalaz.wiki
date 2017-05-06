@@ -4,7 +4,7 @@ The reason is composition.  Functions compose.  If I give you `f: A => B` and `g
 
 That's great for functions.  The next step up is (ignore `Monoid` for a moment) `Functor`.  I'll cut to the chase and just tell you `Functor`s compose.  Recall from the future (because this is the first page and you haven't gotten there yet) that a `Functor` basically gives you `map: (A => B) => (Functor[A] => Functor[B])`.  And I'm already sure you see where this is going.  I'm about to tell you there's some operation on Functors such that `compose(fab, fbc): Functor[AC]` will end up giving me a `map: (A => C) => (Functor[A] => Functor[C])`.  And hey -- that's a `Functor` too so I can keep composing.
 
-And that's both the little reason (Who cares?) and the big reason (OMG! Life changing!!) that all this is important.  Functions compose.  `Functor`s compose.  `Applicative`s compose.  `Monad`s don't compose.
+And that's both the little reason (Who cares?) and the big reason (OMG! Life changing!!) that all this is important.  Functions compose.  `Functor`s compose.  `Applicative`s compose.  Alas `Monad`s don't compose.
 
 Wait, what!?  Ok.  Yes, `Monad`s don't compose.  _Luckily_ we can cheat a little and there are things called Monad Transformers that given a couple of `Monad`s we can do things as if they compose.  It's not a perfect world but it's not bad.
 
