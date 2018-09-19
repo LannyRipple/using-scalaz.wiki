@@ -160,4 +160,89 @@ From here it's an easy step to parameterize the type of state and end up with th
 trait State[S,+A] extends Monad[A] {
   def run: S => (S,A)
 }
-```  
+```
+
+## REPL Ready Code
+
+```scala
+object StatelikeExample {
+
+    type Stack = List[Int]
+    final val emptyStack = List.empty[Int]
+    final val noAnswer = Option.empty[Int]
+
+    case class Calc[+A](run: Stack => (Stack, A)) {
+      def exec(in: Stack): Stack = run(in)._1
+      def eval(in: Stack): A = run(in)._2
+
+      def map[B](f: A => B): Calc[B] = Calc { stack: Stack =>
+        val (stack1, a) = run(stack)
+        stack1 -> f(a)
+      }
+
+      def flatMap[B](f: A => Calc[B]): Calc[B] = Calc { stack: Stack =>
+        val (stack1, a) = run(stack)
+        val cb = f(a)
+        cb.run(stack1)
+      }
+    }
+
+    object Calc {
+
+      object Ops {
+        def init: Calc[Stack] = Calc { stack => (stack, stack) }
+        def get: Calc[Stack] = init
+        def put(in: Stack): Calc[Stack] = Calc { _ => (in, in) }
+      }
+    }
+
+    import Calc.Ops._
+
+    def push(in: Int): Calc[Int] = Calc { stack => (in :: stack) -> in }
+
+    def pop: Calc[Option[Int]] = Calc { stack =>
+      if (stack.isEmpty)
+        stack -> noAnswer
+      else {
+        val h :: ts = stack
+        ts -> Option(h)
+      }
+    }
+
+    def add: Calc[Option[Int]] = Calc { stack =>
+      val pop2 = for {
+        _ <- init
+        mx <- pop
+        my <- pop
+      } yield (mx -> my)
+
+      val (poppedStack, (mx, my)) = pop2.run(stack)
+
+      val mv = for {
+        x <- mx
+        y <- my
+      } yield x + y
+
+      mv.fold(stack -> noAnswer){v => (v :: poppedStack) -> mv}
+    }
+        
+    def peek: Calc[Option[Int]] = Calc { stack => stack -> stack.headOption }
+
+    def program(x: Int, y: Int, z: Int): Int = {
+      val work = for {
+        _ <- init
+        _ <- push(x)
+        _ <- push(y)
+        _ <- add
+        _ <- push(z)
+        answer <- add
+      } yield answer
+
+      work.eval(emptyStack).get
+    }
+}
+
+import StatelikeExample._
+
+program(2,3,4)
+```
